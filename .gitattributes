@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.h linguist-generated=false
+src/driver/z300_tables.h linguist-generated=true
+LICENSE text eol=lf

@@ -1,0 +1,2 @@
+# Plustek ePhoto Z300 (07b3:143d): allow desktop users to access the scanner via SANE (z300 backend)
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="07b3", ATTRS{idProduct}=="143d", MODE="0666", ENV{libsane_matched}="yes", TAG+="uaccess"

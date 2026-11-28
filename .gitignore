@@ -1,0 +1,18 @@
+# Only source, docs and packaging are published.
+# Local working data (USB captures and test scans contain scanned documents,
+# the WSL distro, vendor driver downloads, build output) stay local.
+/captures/
+/tests/
+/wsl/
+/downloads/
+/dist/
+
+# build output
+src/driver/z300-scan
+src/driver/libsane-z300.so*
+*.o
+__pycache__/
+*.pyc
+*.pcap
+*.raw
+*.pnm
