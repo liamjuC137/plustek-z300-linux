@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Z300 Foto-Scanner
+Name[en]=Z300 Photo Scanner
+GenericName=Foto-Scanner
+GenericName[en]=Photo Scanner
+Comment=Fotos mit dem Plustek ePhoto Z300 scannen
+Comment[en]=Scan photos with the Plustek ePhoto Z300
+Exec=z300-photo
+Icon=z300-photo
+Terminal=false
+Categories=Graphics;Scanning;Qt;
+Keywords=scan;scanner;photo;foto;plustek;z300;
+StartupNotify=true

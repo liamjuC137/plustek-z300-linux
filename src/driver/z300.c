@@ -279,9 +279,13 @@ int z300_scan_raw(z300_dev *d, const z300_scan_opts *o, uint8_t **raw_out, size_
         return Z300_ERR_PARAM;
     }
 
+    if (o->progress)
+        o->progress(o->progress_user, Z300_STAGE_WAITING, 0);
     int r = wait_for_paper(d, o);
     if (r < 0)
         return r;
+    if (o->progress)
+        o->progress(o->progress_user, Z300_STAGE_SCANNING, 0);
 
     r = run_seq(d, pre, npre, "pre");
     if (r < 0)
@@ -325,6 +329,8 @@ int z300_scan_raw(z300_dev *d, const z300_scan_opts *o, uint8_t **raw_out, size_
         first = 0;
         len += sz;
         lines += n;
+        if (o->progress)
+            o->progress(o->progress_user, Z300_STAGE_SCANNING, lines);
         if (remaining >= 0)
             remaining -= n;
 
@@ -346,6 +352,8 @@ int z300_scan_raw(z300_dev *d, const z300_scan_opts *o, uint8_t **raw_out, size_
     }
 
     /* Always stop the motor / eject, even after an error or cancel. */
+    if (o->progress)
+        o->progress(o->progress_user, Z300_STAGE_EJECTING, lines);
     int r2 = run_seq(d, post, npost, "post");
     if (r == Z300_OK && r2 < 0)
         r = r2;

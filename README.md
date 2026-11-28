@@ -24,11 +24,23 @@ Skanlite, simple-scan, GIMP, `scanimage` – or the included `z300-scan` tool.
 Download the `.deb` from the [Releases](../../releases) page and run:
 
 ```sh
-sudo apt install ./z300-sane_1.0.0_amd64.deb
+sudo apt install ./z300-sane_1.1.0_amd64.deb
 ```
 
-Then unplug and replug the scanner. It shows up as **Plustek ePhoto Z300** in Skanlite /
-simple-scan. Click *Scan*, then insert the photo at the top of the scanner.
+Then unplug and replug the scanner.
+
+### Photo app: Z300 Foto-Scanner
+
+The package includes a simple photo scanning app (start menu → *Grafik* → **Z300 Foto-Scanner**,
+or `z300-photo`):
+
+* **Foto scannen** – click, insert the photo, done. It is saved automatically (JPG/PNG/TIFF)
+  into `~/Pictures/Scans` (configurable) with a date/time file name.
+* **Mehrere Fotos nacheinander** – keeps scanning every photo you insert until *Stopp*.
+* 300/600 dpi, colour or gray, auto-crop, gallery with rotate / open / delete (to trash).
+
+The scanner also works in Skanlite / simple-scan as **Plustek ePhoto Z300**: click *Scan*, then
+insert the photo at the top of the scanner (don't use *Preview* – it feeds the photo through).
 
 Command line:
 
@@ -62,6 +74,8 @@ capturing the USB traffic of the official Windows driver (USBPcap) while scannin
   horizontally, R/B captured ±6 lines (300 dpi) / ±12 lines (600 dpi) from G. Aligns the
   channels, mirrors, crops to the sheet, optional gray conversion.
 * `src/driver/sane_z300.c` – SANE backend `z300`.
+* `src/gui/z300_photo.py` – the photo app (PyQt5); drives `z300-scan --progress`, which prints
+  `WAITING` / `SCANNING <lines>` / `EJECTING` / `SAVED <file> <w> <h>` events.
 
 ### Limitations
 
@@ -88,11 +102,21 @@ Linux-Treiber für den **Plustek ePhoto Z300** Fotoscanner (USB-ID `07b3:143d`).
 herunterladen, im Dateimanager per Doppelklick installieren oder im Terminal:
 
 ```sh
-sudo apt install ./z300-sane_1.0.0_amd64.deb
+sudo apt install ./z300-sane_1.1.0_amd64.deb
 ```
 
-Danach den Scanner einmal aus- und wieder einstecken, **Skanlite** öffnen, auf *Scannen*
-klicken und das Foto oben in den Scanner stecken. Er zieht es nach ca. 1 Sekunde ein.
+Danach den Scanner einmal aus- und wieder einstecken und im Startmenü unter *Grafik* das
+Programm **Z300 Foto-Scanner** starten:
+
+1. Auf **„Foto scannen“** klicken und das Foto oben in den Scanner stecken – er zieht es nach
+   ca. 1 Sekunde ein.
+2. Das Foto wird automatisch im Ordner **Bilder/Scans** gespeichert und rechts angezeigt.
+3. Für viele Fotos: **„Mehrere Fotos nacheinander“** – einfach ein Foto nach dem anderen
+   einstecken, am Ende **„Stopp“**.
+
+Auflösung (300 dpi für normale Fotos, 600 dpi für hohe Qualität), Farbe/Schwarz-Weiß,
+Dateiformat und Speicherort stellt man links ein; das Programm merkt sich die Einstellungen.
+Alternativ geht auch Skanlite (dort nicht auf *Vorschau* klicken, sondern direkt *Scannen*).
 
 ## License
 

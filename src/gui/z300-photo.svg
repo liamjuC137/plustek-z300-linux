@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- photo being fed into a sheet-fed scanner -->
+  <rect x="16" y="4" width="32" height="30" rx="2" fill="#fff" stroke="#5b6b7a" stroke-width="2"/>
+  <rect x="20" y="8" width="24" height="18" fill="#7ec8f2"/>
+  <path d="M20 26 l8 -9 l6 6 l4 -4 l6 7 z" fill="#3f8f3f"/>
+  <circle cx="38" cy="13" r="3" fill="#ffd34d"/>
+  <rect x="6" y="30" width="52" height="24" rx="6" fill="#2f3b47"/>
+  <rect x="12" y="30" width="40" height="5" rx="1" fill="#141b22"/>
+  <rect x="10" y="44" width="30" height="3" rx="1.5" fill="#4a5866"/>
+  <circle cx="50" cy="45.5" r="3" fill="#3daee9"/>
+</svg>

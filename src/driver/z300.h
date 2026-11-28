@@ -22,12 +22,20 @@ typedef struct {
     uint8_t *data;          /* width*height*channels bytes, row-major */
 } z300_image;
 
+enum {
+    Z300_STAGE_WAITING = 1, /* waiting for a sheet in the feeder */
+    Z300_STAGE_SCANNING,    /* sheet is being fed; lines = lines read so far */
+    Z300_STAGE_EJECTING     /* image complete, motor stopping / sheet ejecting */
+};
+
 typedef struct {
     int dpi;                /* 300 or 600 */
     int gray;               /* 1 = convert to 8-bit gray */
     int autocrop;           /* 1 = crop to the sheet (removes black feed margins) */
     int paper_timeout_s;    /* how long to wait for a sheet to be inserted */
     const volatile int *cancel; /* optional: set to non-zero to abort */
+    void (*progress)(void *user, int stage, int lines); /* optional progress callback */
+    void *progress_user;
 } z300_scan_opts;
 
 enum {

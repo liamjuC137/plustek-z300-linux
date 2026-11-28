@@ -6,6 +6,9 @@ Aufloesungen: 300 und 600 dpi, Farbe oder Graustufen, automatischer Zuschnitt.
 
 Benutzung
 ---------
+* Programm "Z300 Foto-Scanner" (Startmenue -> Grafik, oder Befehl z300-photo):
+  "Foto scannen" klicken, Foto oben einstecken, fertig. Bilder landen in Bilder/Scans.
+  "Mehrere Fotos nacheinander" scannt jedes eingesteckte Foto bis "Stopp".
 * Skanlite / simple-scan / GIMP: Scanner "Plustek ePhoto Z300" auswaehlen,
   auf "Scannen" klicken und dann das Foto oben in den Scanner stecken.
   Der Scanner wartet bis zu 60 Sekunden auf ein Blatt.
