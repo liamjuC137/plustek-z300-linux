@@ -56,6 +56,16 @@ Backend options: `--mode Color|Gray`, `--resolution 300|600`, `--autocrop yes|no
 Other distributions / architectures: build from source with
 `sudo src/packaging/install_from_source.sh` (needs `libusb-1.0-0-dev`, `libsane-dev`).
 
+### Fedora
+
+```sh
+sudo src/packaging/install_fedora.sh
+```
+
+Installs the build dependencies with `dnf`, builds as your normal user, installs the backend into
+`/usr/lib64/sane`, the photo app with start-menu entry, and restores the SELinux contexts.
+Then unplug and replug the scanner.
+
 ## How it works
 
 The scanner contains a Genesys Logic GL84x-family ASIC (same register protocol as the
